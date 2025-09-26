@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>All Orders (Admin)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include 'base_nav.html' %}
+  <div class="container page">
+    <h2>All Orders</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer ID</th>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td>{{ o['Id_Order'] }}</td>
+          <td>{{ o['C_Id'] }}</td>
+          <td>{{ o['Name'] or 'Unknown' }}</td>
+          <td>{{ o['Quantity'] }}</td>
+          <td>{{ o['Date'] }}</td>
+          <td>
+            <a class="btn danger small"
+               href="{{ url_for('orders.delete_order', id=o['Id_Order']) }}"
+               onclick="return confirm('Delete this order?')">
+              Delete
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center;">No orders found</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

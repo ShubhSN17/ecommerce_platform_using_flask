@@ -1,0 +1,35 @@
+<nav class="topnav">
+  <div class="brand">
+    {% if session.get('user_id') %}
+      {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('products.shop') }}">MyStore</a>
+      {% elif session.get('role') == 'Seller' %}
+        <a href="{{ url_for('products.product_details') }}">MyStore</a>
+      {% else %}
+        <a href="{{ url_for('products.shop') }}">MyStore</a>
+      {% endif %}
+    {% else %}
+      <a href="{{ url_for('users.login_user') }}">MyStore</a>
+    {% endif %}
+  </div>
+  <div class="links">
+    {% if session.get('user_id') %}
+    {% if session.get('role') == 'admin' %}
+  <a href="{{ url_for('products.shop') }}">Home</a>
+  <a href="{{ url_for('users.register_user') }}">Add User</a>
+  <a href="{{ url_for('products.product_details') }}">All Products</a>
+  <a href="{{ url_for('customers.details') }}">View Customers</a>
+  <a href="{{ url_for('orders.my_orders') }}">All Orders</a>
+      {% elif session.get('role') == 'Seller' %}
+        <a href="{{ url_for('products.product_details') }}">Home</a>
+        <a href="{{ url_for('products.add_product') }}">Add Product</a>
+        <a href="{{ url_for('products.product_details') }}">My Products</a>
+        <a href="{{ url_for('orders.my_orders') }}">My Orders</a>
+      {% elif session.get('role') == 'User' %}
+        <a href="{{ url_for('products.shop') }}">Home</a>
+        <a href="{{ url_for('orders.my_orders') }}">My Orders</a>
+      {% endif %}
+      <a href="{{ url_for('users.logout_user') }}">Logout</a>
+    {% endif %}
+  </div>
+</nav>

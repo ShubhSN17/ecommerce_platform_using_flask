@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Login</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for cat, msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <form method="post" action="{{ url_for('users.login_user') }}">
+      <label>Username</label><input name="username" required>
+      <label>Password</label><input name="password" type="password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p>New? <a href="{{ url_for('users.register_user') }}">Register</a></p>
+  </div>
+{% endblock %}

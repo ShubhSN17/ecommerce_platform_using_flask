@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if show_users %}All Users & Sellers{% else %}Customers{% endif %}</h1>
+{% if not show_users %}
+<p><a href="{{ url_for('customers.add_customer') }}">+ Add Customer</a></p>
+{% endif %}
+<table class="table">
+  {% if show_users %}
+    <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Phone</th><th>Address</th><th>Role</th></tr></thead>
+    <tbody>
+      {% for u in customers %}
+      <tr>
+        <td>{{ u.Id }}</td>
+        <td>{{ u.Username }}</td>
+        <td>{{ u.Email }}</td>
+        <td>{{ u.Phone }}</td>
+        <td>{{ u.Address }}</td>
+        <td>{{ u.Role }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  {% else %}
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for c in customers %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.phone }}</td>
+        <td>{{ c.address }}</td>
+        <td>
+          <a href="{{ url_for('customers.edit_customer', id=c.id|int) }}">Edit</a>
+          <a href="{{ url_for('customers.delete_customer', id=c.id|int) }}">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  {% endif %}
+</table>
+{% endblock %}

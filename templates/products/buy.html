@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Buy: {{ product.name }}</h2>
+{% if error %}
+  <div class="flash danger">{{ error }}</div>
+{% endif %}
+<form method="post">
+  <label>Quantity</label><input name="quantity" value="1" type="number" min="1">
+  <button type="submit">Buy</button>
+</form>
+{% endblock %}

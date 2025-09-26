@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+<div class="card">
+  <p>Price: {{ product.price }}</p>
+  <p>Stock: {{ product.stock }}</p>
+  <p>Details: {{ product.details }}</p>
+  <p><a href="{{ url_for('products.buy', id=product.id|int) }}">Buy</a></p>
+  {% if session.get('role') in ['admin','Seller'] %}
+  <p><a href="{{ url_for('products.edit_product', id=product.id|int) }}">Edit</a>
+  {% if session.get('role') == 'admin' or session.get('user_id') == (product.sellerid|string) %}
+   | <a href="{{ url_for('products.delete_product', id=product.id|int) }}" onclick="return confirm('Delete this product?')">Delete</a>
+  {% endif %}
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

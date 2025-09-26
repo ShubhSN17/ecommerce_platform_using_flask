@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products (seller view)</h1>
+<p><a href="{{ url_for('products.add_product') }}">+ Add Product</a></p>
+<table class="table">
+  <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Seller</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.price }}</td>
+      <td>{{ p.stock }}</td>
+      <td>{{ p.seller_name }}</td>
+      <td>
+        <a href="{{ url_for('products.edit_product', id=p.id|int) }}">Edit</a>
+        {% if session.get('role') == 'admin' or session.get('user_id') == (p.sellerid|string) %}
+        |
+        <a href="{{ url_for('products.delete_product', id=p.id|int) }}" onclick="return confirm('Delete this product?')">Delete</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
